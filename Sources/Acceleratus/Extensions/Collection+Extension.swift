@@ -120,7 +120,7 @@ public extension Array where Element : Equatable {
     }
 }
 
-public extension Array where Element: AnyObject  {
+public extension Array where Element: Equatable  {
     /**
      Removes the first occurrence of the specified element from this list,
      if it is present.
@@ -136,7 +136,7 @@ public extension Array where Element: AnyObject  {
     @inlinable @discardableResult
     mutating func remove(_ e: Element) -> Bool {
         let originalCount = self.count
-        self.removeAll(where: { $0 === e })
+        self.removeAll(where: { $0 == e })
 
         return originalCount != self.count
     }
